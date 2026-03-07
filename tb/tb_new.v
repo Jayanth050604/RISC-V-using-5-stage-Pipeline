@@ -1,10 +1,3 @@
-// =============================================================
-//  tb_new.v  -  RV32I ALU Testbench
-//
-//  Forwarding is now handled correctly in top.v (wb_mux_out),
-//  so NOP guards between LUI and dependent ADDI are removed.
-// =============================================================
-
 module tb;
 
 reg clk = 0;
