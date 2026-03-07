@@ -1,4 +1,4 @@
-module msrv32_alu(
+module alu(
 	input [31:0] op_1_in,
 	input [31:0] op_2_in,
 	input [3:0] opcode_in,
@@ -13,8 +13,7 @@ module msrv32_alu(
             end
         end
     endfunction
-
-
+	
 	wire [31:0] op_1 = sanitize(op_1_in);
 	wire [31:0] op_2 = sanitize(op_2_in);
 
@@ -23,16 +22,15 @@ module msrv32_alu(
 
 	always @(*) begin
 		case(opcode_in[2:0])
-			3'd0: result_out = (opcode_in[3]) ? op1_signed - op2_signed : op1_signed + op2_signed;
+			3'd0: result_out = (opcode_in[3]) ? {op1_signed - op2_signed} : {op1_signed + op2_signed};
 			3'd1: result_out = op_1 << op_2[4:0];
 			3'd2: result_out = (op1_signed < op2_signed) ? 32'b01 : 32'b0;
 			3'd3: result_out = (op_1 < op_2) ? 32'b01 : 32'b0;
 			3'd4: result_out = op_1 ^ op_2;
-			3'd5: result_out = (opcode_in[3]) ? op_1 >>> op_2[4:0] : op_1 >> op_2[4:0];
+			3'd5: result_out = (opcode_in[3]) ? {op1_signed >>> op_2[4:0]} : {op_1 >> op_2[4:0]};
 			3'd6: result_out = op_1 | op_2;
 			3'd7: result_out = op_1 & op_2;
 		endcase
 	end
 
 endmodule
-
